@@ -19,6 +19,7 @@ interface BlueprintData {
   id: string;
   icon: React.ElementType;
   badge: string;
+  image: string;
   title: string;
   executiveSummary: string;
   targetBuyer: string;
@@ -37,6 +38,7 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
       id: 'scale-up-pmo',
       icon: Layers,
       badge: 'SYSTEM BLUEPRINT 01',
+      image: '/complex-delivery.png',
       title: 'Scale-Up PMO Governance & Cadence',
       targetBuyer: 'Founders & COOs at $15M–$75M ARR',
       executiveSummary: 'Establish a disciplined executive operating rhythm that eliminates cross-departmental silos, aligns product/delivery with sales promises, and introduces predictable weekly execution.',
@@ -53,12 +55,13 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
         'Unified Project Delivery Dashboard Wireframe & Schema',
         'Executive Escalation & Decision Protocol',
       ],
-      techStackSpecs: 'Airtable/SmartSuite Enterprise Schema + Slack Notification Webhooks + Governed Bi-directional Sync.',
+      techStackSpecs: 'Enterprise Middle-Office Database Schema + Automated PMO Webhooks + Governed Bi-directional Sync.',
     },
     {
       id: 'post-mna',
       icon: GitMerge,
       badge: 'SYSTEM BLUEPRINT 02',
+      image: '/strategy-to-execution.png',
       title: 'Post-M&A Operational Harmonization',
       targetBuyer: 'Private Equity Operating Partners & Rollup CEOs',
       executiveSummary: 'Rapidly integrate acquired operational entities without breaking existing customer fulfillment or losing key personnel during multi-unit consolidation.',
@@ -81,6 +84,7 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
       id: 'intelligent-middle-office',
       icon: Workflow,
       badge: 'SYSTEM BLUEPRINT 03',
+      image: '/responsible-ai-operations.png',
       title: 'Intelligent Middle-Office Engine',
       targetBuyer: 'COOs, Heads of Operations, Finance Executives',
       executiveSummary: 'Deploy governed document ingestion, automated verification gates, and human-in-the-loop exception workflows for mission-critical middle-office tasks.',
@@ -103,8 +107,9 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
       id: 'niche-rollups',
       icon: Building2,
       badge: 'SYSTEM BLUEPRINT 04',
+      image: '/leadership-transformation.png',
       title: 'High-Friction Niche Deployments',
-      targetBuyer: 'HVAC Rollups, Legal/Accounting Networks, Multi-Unit Services',
+      targetBuyer: 'Multi-Unit Services, Rollups & High-Volume Operations',
       executiveSummary: 'Tailored operating system blueprints engineered specifically for high-transaction, high-compliance, or multi-location operational environments.',
       typicalFriction: 'Decentralized field units or branch offices inventing their own rogue processes, leading to margin erosion, compliance vulnerability, and inconsistent customer experience.',
       architecturalFix: 'Standardized Operating Core: unified dispatch, automated billing reconciliation, job profitability tracking, and localized governance compliance.',
@@ -126,12 +131,12 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
   const current = blueprints.find((b) => b.id === selectedBlueprint) || blueprints[0];
 
   return (
-    <section id="blueprints" className="py-20 lg:py-28 border-b border-slate-200/90 bg-[#FAFAFD]">
+    <section id="blueprints" className="py-16 lg:py-20 border-b border-slate-200/90 bg-[#FAFAFD]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Section Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="max-w-3xl">
-            <div className="text-xs font-mono uppercase tracking-widest text-violet-700 font-semibold mb-3">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <div className="text-xs font-mono uppercase tracking-widest text-violet-700 font-bold mb-2">
               Hub & Spoke Architecture · Operational Blueprints
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-slate-900 tracking-tight text-balance">
@@ -143,8 +148,8 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
           </p>
         </div>
 
-        {/* Blueprint Selector Tabs (Interactive Hub & Spoke Navigation) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+        {/* Blueprint Selector Tabs with Visual Highlights */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
           {blueprints.map((item) => {
             const Icon = item.icon;
             const isSelected = item.id === selectedBlueprint;
@@ -152,23 +157,23 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
               <button
                 key={item.id}
                 onClick={() => setSelectedBlueprint(item.id)}
-                className={`p-4 rounded-xl border text-left transition-all duration-150 cursor-pointer flex flex-col justify-between gap-4 ${
+                className={`p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 ${
                   isSelected
-                    ? 'border-violet-500 bg-white shadow-sm ring-1 ring-violet-400'
+                    ? 'border-violet-600 bg-white shadow-md ring-2 ring-violet-500/20'
                     : 'border-slate-200 bg-white hover:bg-violet-50/40 hover:border-slate-300'
                 }`}
               >
                 <div className="flex items-center justify-between w-full">
                   <div
-                    className={`w-8 h-8 rounded-md flex items-center justify-center ${
+                    className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors ${
                       isSelected
-                        ? 'bg-violet-100 text-violet-700'
+                        ? 'bg-violet-700 text-white shadow-2xs'
                         : 'bg-slate-100 text-slate-500'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="font-mono text-[10px] text-slate-400 font-medium">
+                  <span className="font-mono text-[10px] text-slate-400 font-semibold">
                     {item.badge.replace('SYSTEM BLUEPRINT ', 'BP-0')}
                   </span>
                 </div>
@@ -185,40 +190,51 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
           })}
         </div>
 
-        {/* Detailed Blueprint Dossier Card in Light Theme */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-7 lg:p-10 shadow-sm">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
-            {/* Left 7 Columns: Context, Challenge, Architectural Solution */}
+        {/* Detailed Blueprint Dossier Card with Visual Image & Metrics */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:p-8 shadow-sm">
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* Left 7 Columns: Context & Architecture */}
             <div className="lg:col-span-7 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-3 text-xs font-mono text-violet-700 font-semibold mb-2">
-                  <span>{current.badge}</span>
-                  <span className="text-slate-300">/</span>
-                  <span className="text-slate-600">{current.targetBuyer}</span>
+                {/* Visual Image Banner for Current Blueprint */}
+                <div className="h-44 sm:h-52 w-full rounded-xl overflow-hidden mb-6 relative bg-slate-900 shadow-2xs group">
+                  <img
+                    src={current.image}
+                    alt={current.title}
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                  <div className="absolute bottom-3 left-4 flex items-center gap-2">
+                    <span className="text-xs font-mono font-bold text-white bg-violet-700/90 px-2 py-0.5 rounded">
+                      {current.badge}
+                    </span>
+                    <span className="text-xs text-white/90 font-medium">· {current.targetBuyer}</span>
+                  </div>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-bold font-heading text-slate-900 mb-4">
+
+                <h3 className="text-2xl font-bold font-heading text-slate-900 mb-3">
                   {current.title}
                 </h3>
-                <p className="text-base text-slate-600 leading-relaxed mb-6">
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">
                   {current.executiveSummary}
                 </p>
 
                 {/* Challenge vs Solution comparison */}
-                <div className="space-y-4 mb-8">
-                  <div className="p-4 rounded-lg bg-rose-50/60 border border-rose-200">
-                    <div className="flex items-center gap-2 text-xs font-mono font-semibold text-rose-800 uppercase mb-1">
+                <div className="grid sm:grid-cols-2 gap-3 mb-6">
+                  <div className="p-3.5 rounded-lg bg-rose-50/60 border border-rose-200">
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-rose-800 uppercase mb-1">
                       <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
-                      <span>The Operational Friction</span>
+                      <span>Friction Point</span>
                     </div>
                     <p className="text-xs text-slate-700 leading-normal">
                       {current.typicalFriction}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-lg bg-violet-50/60 border border-violet-200">
-                    <div className="flex items-center gap-2 text-xs font-mono font-semibold text-violet-800 uppercase mb-1">
+                  <div className="p-3.5 rounded-lg bg-violet-50/60 border border-violet-200">
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-violet-800 uppercase mb-1">
                       <Workflow className="w-3.5 h-3.5 text-violet-600" />
-                      <span>The Lyra Nova Architecture</span>
+                      <span>Architecture Fix</span>
                     </div>
                     <p className="text-xs text-slate-700 leading-normal">
                       {current.architecturalFix}
@@ -228,13 +244,13 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
 
                 {/* Tangible Deliverables List */}
                 <div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2 font-semibold">
+                  <div className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-2 font-bold">
                     <FileCheck className="w-3.5 h-3.5 text-violet-600" />
-                    <span>Included Operating Artifacts & Deliverables</span>
+                    <span>Included Operating Artifacts</span>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-2 text-xs text-slate-700">
                     {current.deliverables.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2">
+                      <div key={idx} className="flex items-start gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-violet-600 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
@@ -243,34 +259,34 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
                 </div>
               </div>
 
-              {/* Technical Implementation Boundaries */}
-              <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="text-[11px] font-mono text-slate-500">
-                  <span className="text-slate-400">SPECIFICATIONS: </span>
+              {/* Technical Specifications & Primary CTA Button */}
+              <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="text-[11px] font-mono text-slate-500 max-w-sm">
+                  <span className="text-slate-400 font-semibold">MIDDLE-OFFICE SPEC: </span>
                   <span className="text-slate-700">{current.techStackSpecs}</span>
                 </div>
                 <button
                   onClick={() => onRequestDiagnostic(current.title)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-violet-700 hover:bg-violet-800 rounded-md transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto shadow-2xs"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-violet-700 to-purple-700 hover:from-violet-800 hover:to-purple-800 rounded-md shadow-sm hover:shadow transition-all cursor-pointer whitespace-nowrap self-start sm:self-auto"
                 >
                   <span>Request Blueprint Briefing</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-violet-200" />
                 </button>
               </div>
             </div>
 
             {/* Right 5 Columns: Quantified Performance & Proven Impact Anchors */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-200 bg-[#FAFAFD] p-6 lg:p-7">
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-200 bg-[#FAFAFD] p-6">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs font-mono text-slate-500 mb-6 font-semibold">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 text-xs font-mono text-slate-500 mb-6 font-bold">
                   <span>METRIC BENCHMARKS</span>
-                  <span className="text-violet-700">VERIFIED OUTCOMES</span>
+                  <span className="text-violet-700">VERIFIED P&L OUTCOMES</span>
                 </div>
 
-                <div className="space-y-6 mb-8">
+                <div className="space-y-5 mb-6">
                   {current.operationalMetrics.map((metric, i) => (
-                    <div key={i} className="pb-4 border-b border-slate-200/80 last:border-0 last:pb-0">
-                      <div className="text-3xl font-bold font-heading text-slate-900 tabular-nums tracking-tight mb-1">
+                    <div key={i} className="pb-3 border-b border-slate-200/80 last:border-0 last:pb-0">
+                      <div className="text-3xl font-bold font-heading text-slate-900 tabular-nums tracking-tight mb-0.5">
                         {metric.value}
                       </div>
                       <div className="text-xs font-medium text-slate-600">
@@ -280,20 +296,20 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
                   ))}
                 </div>
 
-                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-2 shadow-2xs">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
+                <div className="p-4 rounded-lg bg-white border border-slate-200 space-y-1.5 shadow-2xs">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
                     <TrendingUp className="w-4 h-4 text-emerald-600" />
-                    <span>Implementation Timeline Guarantee</span>
+                    <span>Fixed-Milestone Timeline</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Designed as a discrete 2–3 week Clarity Sprint leading into an 8–12 week governed build. Clear milestones, no open-ended billing.
+                    Structured as a 2–3 week Clarity Sprint into an 8–12 week governed build. Clear milestones, no open-ended agency billing.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-400">
-                <span>COMMERCIAL CODE</span>
-                <span className="text-slate-600">SOW // ARCH-V3</span>
+              <div className="mt-6 pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span>COMMERCIAL SOW</span>
+                <span className="text-slate-600 font-semibold">ENTERPRISE TOM V3</span>
               </div>
             </div>
           </div>

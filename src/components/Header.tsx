@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 
 interface HeaderProps {
   onRequestDiagnostic: () => void;
@@ -23,13 +23,13 @@ export const Header: React.FC<HeaderProps> = ({ onRequestDiagnostic, onNavigate 
           />
         </button>
 
-        {/* Zone 2: 4-5 single-line clean text navigation links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        {/* Zone 2: 5 single-line clean text navigation links */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
           <button 
             onClick={() => onNavigate('services')} 
             className="hover:text-violet-700 transition-colors duration-150 whitespace-nowrap shrink-0 text-left cursor-pointer"
           >
-            Services
+            Capabilities
           </button>
           <button 
             onClick={() => onNavigate('positioning')} 
@@ -38,22 +38,16 @@ export const Header: React.FC<HeaderProps> = ({ onRequestDiagnostic, onNavigate 
             Operator Model
           </button>
           <button 
+            onClick={() => onNavigate('graphs')} 
+            className="hover:text-violet-700 transition-colors duration-150 whitespace-nowrap shrink-0 text-left cursor-pointer"
+          >
+            Executive Graphs
+          </button>
+          <button 
             onClick={() => onNavigate('blueprints')} 
             className="hover:text-violet-700 transition-colors duration-150 whitespace-nowrap shrink-0 text-left cursor-pointer"
           >
             Blueprints
-          </button>
-          <button 
-            onClick={() => onNavigate('experience')} 
-            className="hover:text-violet-700 transition-colors duration-150 whitespace-nowrap shrink-0 text-left cursor-pointer"
-          >
-            Experience
-          </button>
-          <button 
-            onClick={() => onNavigate('calculator')} 
-            className="hover:text-violet-700 transition-colors duration-150 whitespace-nowrap shrink-0 text-left cursor-pointer"
-          >
-            Calculator
           </button>
           <button 
             onClick={() => onNavigate('commercial')} 
@@ -63,11 +57,11 @@ export const Header: React.FC<HeaderProps> = ({ onRequestDiagnostic, onNavigate 
           </button>
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="flex items-center gap-4 shrink-0">
+        {/* Zone 3: 1 Highly Visible & Appealing Primary Action */}
+        <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={onRequestDiagnostic}
-            className="group inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-white bg-violet-700 hover:bg-violet-800 rounded-md transition-all duration-150 shadow-sm hover:shadow cursor-pointer whitespace-nowrap shrink-0"
+            className="group relative inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold tracking-wide uppercase text-white bg-gradient-to-r from-violet-700 via-purple-700 to-violet-800 hover:from-violet-800 hover:to-purple-900 rounded-lg shadow-md shadow-violet-500/20 hover:shadow-lg hover:shadow-violet-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 border border-violet-400/30"
           >
             <span>Request Diagnostic</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-violet-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

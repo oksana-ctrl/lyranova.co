@@ -205,7 +205,7 @@ export const InteractiveFrictionCalculator: React.FC<InteractiveFrictionCalculat
                     `Friction Calculator Analysis: $${arrMillions}M ARR, ${headcount} FTEs, ${getFrictionLabel()}`
                   )
                 }
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-violet-700 hover:bg-violet-800 rounded-md transition-colors cursor-pointer shadow-xs"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-violet-700 via-purple-700 to-indigo-700 hover:from-violet-800 hover:to-indigo-800 rounded-xl transition-all shadow-md shadow-violet-500/25 hover:shadow-lg hover:shadow-violet-500/40 hover:scale-[1.01] active:scale-[0.98] cursor-pointer border border-violet-400/30"
               >
                 <span>Request Diagnostic For This Profile</span>
                 <ArrowUpRight className="w-4 h-4 text-violet-200" />

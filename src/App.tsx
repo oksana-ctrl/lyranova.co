@@ -4,10 +4,12 @@ import { Hero } from './components/Hero';
 import { PositioningBridge } from './components/PositioningBridge';
 import { ExecutivePillars } from './components/ExecutivePillars';
 import { ExecutiveExperience } from './components/ExecutiveExperience';
+import { CLevelExecutiveGraphs } from './components/CLevelExecutiveGraphs';
 import { InteractiveFrictionCalculator } from './components/InteractiveFrictionCalculator';
 import { BlueprintsHub } from './components/BlueprintsHub';
 import { CommercialLadder } from './components/CommercialLadder';
 import { EvidenceAndSocialProof } from './components/EvidenceAndSocialProof';
+import { ExecutiveCtaBanner } from './components/ExecutiveCtaBanner';
 import { ExecutiveDiagnosticModal } from './components/ExecutiveDiagnosticModal';
 import { TargetOperatingFrameworkModal } from './components/TargetOperatingFrameworkModal';
 import { Footer } from './components/Footer';
@@ -50,7 +52,7 @@ export default function App() {
           onNavigate={handleNavigate}
         />
 
-        {/* The 3 Core Pillars with Visual Images (Leadership, Delivery, AI Ops) */}
+        {/* The 3 Core Pillars with Visual Images (Leadership, Delivery, AI Ops) & Direct Delivery Specimen Links */}
         <ExecutivePillars
           onRequestDiagnostic={() => handleOpenDiagnostic('Executive Architecture Consultation')}
           onOpenFramework={() => setFrameworkOpen(true)}
@@ -59,6 +61,11 @@ export default function App() {
         {/* Positioning Analysis: High-End Advisory vs. System Builder */}
         <PositioningBridge
           onRequestDiagnostic={() => handleOpenDiagnostic('Positioning & Operating Gap Assessment')}
+        />
+
+        {/* C-Level Visual Graphs (EBITDA Trajectory, Cycle Times, Capacity Reallocation) */}
+        <CLevelExecutiveGraphs
+          onRequestDiagnostic={(context) => handleOpenDiagnostic(context)}
         />
 
         {/* Executive Experience & Track Record with Partner Visual */}
@@ -84,6 +91,12 @@ export default function App() {
         {/* Fixed-Scope Commercial Ladder (Clarity Sprint, OS Build, Retainer) */}
         <CommercialLadder
           onRequestDiagnostic={(tier) => handleOpenDiagnostic(tier)}
+          onOpenFramework={() => setFrameworkOpen(true)}
+        />
+
+        {/* High-Impact Executive Conversion CTA Banner */}
+        <ExecutiveCtaBanner
+          onRequestDiagnostic={() => handleOpenDiagnostic('Executive Briefing Consultation')}
           onOpenFramework={() => setFrameworkOpen(true)}
         />
       </main>
