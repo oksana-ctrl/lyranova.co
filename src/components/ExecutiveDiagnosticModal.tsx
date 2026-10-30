@@ -350,7 +350,7 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
                 </h4>
               </div>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Thank you, <span className="text-slate-950 font-semibold">{formData.name}</span>. Your operational profile for <span className="text-slate-950 font-semibold">{formData.company}</span> ({revenueBand}) has been routed directly to our Managing Operator.
+                Thank you, <span className="text-slate-950 font-semibold">{formData.name}</span>. Your operational profile for <span className="text-slate-950 font-semibold">{formData.company}</span> ({revenueBand}) has been routed directly to our senior operating advisor.
               </p>
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-left max-w-md mx-auto text-xs space-y-2">
@@ -381,7 +381,7 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
             <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
             <span>Strict Board-Level NDA & Discretion</span>
           </div>
-          <span>TORONTO · NYC · LONDON</span>
+          <span>MONTREAL, CANADA · GLOBAL REACH</span>
         </div>
       </div>
     </div>

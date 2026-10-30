@@ -1,18 +1,15 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { PositioningBridge } from './components/PositioningBridge';
-import { ExecutivePillars } from './components/ExecutivePillars';
-import { ExecutiveExperience } from './components/ExecutiveExperience';
-import { CLevelExecutiveGraphs } from './components/CLevelExecutiveGraphs';
-import { InteractiveFrictionCalculator } from './components/InteractiveFrictionCalculator';
-import { BlueprintsHub } from './components/BlueprintsHub';
-import { CommercialLadder } from './components/CommercialLadder';
-import { EvidenceAndSocialProof } from './components/EvidenceAndSocialProof';
-import { ExecutiveCtaBanner } from './components/ExecutiveCtaBanner';
+import { Footer } from './components/Footer';
+import { ScrollToTop } from './components/ScrollToTop';
+import { HomePage } from './pages/HomePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { SelectedWorkPage } from './pages/SelectedWorkPage';
+import { InsightsToolsPage } from './pages/InsightsToolsPage';
+import { AboutContactPage } from './pages/AboutContactPage';
 import { ExecutiveDiagnosticModal } from './components/ExecutiveDiagnosticModal';
 import { TargetOperatingFrameworkModal } from './components/TargetOperatingFrameworkModal';
-import { Footer } from './components/Footer';
 
 export default function App() {
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
@@ -29,98 +26,79 @@ export default function App() {
     setDiagnosticTopic(undefined);
   };
 
-  const handleNavigate = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#FAFAFD] text-slate-900 flex flex-col font-sans selection:bg-purple-500/20 selection:text-purple-900">
-      {/* 3-Zone Top Navigation Contract with Original Logo */}
-      <Header
-        onRequestDiagnostic={() => handleOpenDiagnostic()}
-        onNavigate={handleNavigate}
-      />
+    <BrowserRouter>
+      <div className="min-h-screen bg-[#FAFAFD] text-slate-900 flex flex-col font-sans selection:bg-purple-500/20 selection:text-purple-900">
+        <ScrollToTop />
 
-      <main className="flex-1">
-        {/* Hero Section with High-Res Image & Interactive Operating Simulator */}
-        <Hero
-          onRequestDiagnostic={() => handleOpenDiagnostic()}
-          onOpenFramework={() => setFrameworkOpen(true)}
-          onNavigate={handleNavigate}
+        {/* Global Multi-Page Header with Semantic Routing */}
+        <Header onRequestDiagnostic={() => handleOpenDiagnostic()} />
+
+        {/* Page Content Routes */}
+        <main className="flex-1">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  onRequestDiagnostic={() => handleOpenDiagnostic('Operational Diagnostic Request')}
+                />
+              }
+            />
+            <Route
+              path="/services"
+              element={
+                <ServicesPage
+                  onRequestDiagnostic={(topic) => handleOpenDiagnostic(topic)}
+                  onOpenFramework={() => setFrameworkOpen(true)}
+                />
+              }
+            />
+            <Route
+              path="/selected-work"
+              element={
+                <SelectedWorkPage
+                  onRequestDiagnostic={(study) => handleOpenDiagnostic(study)}
+                />
+              }
+            />
+            <Route
+              path="/insights-and-tools"
+              element={
+                <InsightsToolsPage
+                  onRequestDiagnostic={(context) => handleOpenDiagnostic(context)}
+                />
+              }
+            />
+            <Route
+              path="/about"
+              element={
+                <AboutContactPage
+                  onRequestDiagnostic={(topic) => handleOpenDiagnostic(topic)}
+                />
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+
+        {/* Global Semantic Multi-Page Footer */}
+        <Footer onRequestDiagnostic={() => handleOpenDiagnostic()} />
+
+        {/* Executive Diagnostic Modal */}
+        <ExecutiveDiagnosticModal
+          isOpen={diagnosticOpen}
+          onClose={handleCloseDiagnostic}
+          initialTopic={diagnosticTopic}
         />
 
-        {/* The 3 Core Pillars with Visual Images (Leadership, Delivery, AI Ops) & Direct Delivery Specimen Links */}
-        <ExecutivePillars
-          onRequestDiagnostic={() => handleOpenDiagnostic('Executive Architecture Consultation')}
-          onOpenFramework={() => setFrameworkOpen(true)}
+        {/* Target Operating Framework Modal */}
+        <TargetOperatingFrameworkModal
+          isOpen={frameworkOpen}
+          onClose={() => setFrameworkOpen(false)}
+          onRequestDiagnostic={() => handleOpenDiagnostic('Target Operating Framework Implementation')}
         />
-
-        {/* Positioning Analysis: High-End Advisory vs. System Builder */}
-        <PositioningBridge
-          onRequestDiagnostic={() => handleOpenDiagnostic('Positioning & Operating Gap Assessment')}
-        />
-
-        {/* C-Level Visual Graphs (EBITDA Trajectory, Cycle Times, Capacity Reallocation) */}
-        <CLevelExecutiveGraphs
-          onRequestDiagnostic={(context) => handleOpenDiagnostic(context)}
-        />
-
-        {/* Executive Experience & Track Record with Partner Visual */}
-        <ExecutiveExperience
-          onRequestDiagnostic={() => handleOpenDiagnostic('Executive Partner Advisory')}
-        />
-
-        {/* Interactive Executive Operational Friction Cost Calculator */}
-        <InteractiveFrictionCalculator
-          onRequestDiagnostic={(context) => handleOpenDiagnostic(context)}
-        />
-
-        {/* Hub & Spoke Dedicated System Blueprints (Scale-up PMO, Post-M&A, AI Middle-Office) */}
-        <BlueprintsHub
-          onRequestDiagnostic={(blueprint) => handleOpenDiagnostic(blueprint)}
-        />
-
-        {/* Quantified Proof, Case Studies & Data Density */}
-        <EvidenceAndSocialProof
-          onRequestDiagnostic={(study) => handleOpenDiagnostic(study)}
-        />
-
-        {/* Fixed-Scope Commercial Ladder (Clarity Sprint, OS Build, Retainer) */}
-        <CommercialLadder
-          onRequestDiagnostic={(tier) => handleOpenDiagnostic(tier)}
-          onOpenFramework={() => setFrameworkOpen(true)}
-        />
-
-        {/* High-Impact Executive Conversion CTA Banner */}
-        <ExecutiveCtaBanner
-          onRequestDiagnostic={() => handleOpenDiagnostic('Executive Briefing Consultation')}
-          onOpenFramework={() => setFrameworkOpen(true)}
-        />
-      </main>
-
-      {/* Quiet Corporate Footer with Original Logo */}
-      <Footer
-        onNavigate={handleNavigate}
-        onRequestDiagnostic={() => handleOpenDiagnostic()}
-        onOpenFramework={() => setFrameworkOpen(true)}
-      />
-
-      {/* Interactive Executive Qualification Matrix & Diagnostic Modal */}
-      <ExecutiveDiagnosticModal
-        isOpen={diagnosticOpen}
-        onClose={handleCloseDiagnostic}
-        initialTopic={diagnosticTopic}
-      />
-
-      {/* Proprietary Target Operating Framework Preview & Download Modal */}
-      <TargetOperatingFrameworkModal
-        isOpen={frameworkOpen}
-        onClose={() => setFrameworkOpen(false)}
-        onRequestDiagnostic={() => handleOpenDiagnostic('Target Operating Framework Implementation')}
-      />
-    </div>
+      </div>
+    </BrowserRouter>
   );
 }

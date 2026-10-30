@@ -1,149 +1,144 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 interface FooterProps {
-  onNavigate: (sectionId: string) => void;
   onRequestDiagnostic: () => void;
-  onOpenFramework: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({
-  onNavigate,
-  onRequestDiagnostic,
-  onOpenFramework,
-}) => {
+export const Footer: React.FC<FooterProps> = ({ onRequestDiagnostic }) => {
   return (
     <footer className="border-t border-slate-200 bg-[#FAFAFD] text-slate-600 py-16">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-200">
           {/* Brand Info with Original Logo */}
           <div className="md:col-span-5 space-y-4">
-            <button
-              onClick={() => onNavigate('hero')}
-              className="block cursor-pointer text-left"
+            <Link 
+              to="/"
+              className="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
               aria-label="Lyra Nova Innovation Home"
             >
               <img 
                 src="/lyra-nova-original.png" 
                 alt="Lyra Nova Innovation" 
-                className="h-12 w-auto object-contain"
+                className="h-11 w-auto object-contain"
               />
-            </button>
+            </Link>
             <p className="text-xs text-slate-600 max-w-sm leading-relaxed">
-              Strategic operator, Fractional COO, and Target Operating Model architect for mid-market and scale-up companies ($10M–$150M ARR). Strategy is only valuable when it moves.
+              Lyra Nova helps leadership teams turn complexity into direction—and direction into accountable execution. We strengthen operating models, transformation delivery, and responsible AI adoption.
             </p>
-            <div className="text-[11px] font-mono text-slate-400 font-semibold">
-              BOARD-LEVEL DISCRETION · CANADA · GLOBAL OUTREACH
+            <div className="text-[11px] font-mono text-slate-500 font-medium">
+              BOARD-LEVEL DISCRETION · MONTREAL, CANADA · GLOBAL OUTREACH
             </div>
           </div>
 
-          {/* Navigation Columns */}
+          {/* Navigation Links */}
           <div className="md:col-span-2 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-slate-900 font-semibold">
-              Capabilities
+            <div className="text-xs font-mono uppercase tracking-wider text-slate-900 font-bold">
+              Navigation
             </div>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-xs">
               <li>
-                <button
-                  onClick={() => onNavigate('services')}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
+                <Link to="/" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="text-slate-600 hover:text-violet-700 transition-colors">
                   Services
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('positioning')}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
-                  The Operator Model
-                </button>
+                <Link to="/selected-work" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  Selected Work
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('blueprints')}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
-                  System Blueprints
-                </button>
+                <Link to="/insights-and-tools" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  Insights & Tools
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('experience')}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
-                  Partner Experience
-                </button>
+                <Link to="/about" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  About & Contact
+                </Link>
               </li>
             </ul>
           </div>
 
+          {/* Core Services Links */}
           <div className="md:col-span-2 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-slate-900 font-semibold">
-              Engagement
+            <div className="text-xs font-mono uppercase tracking-wider text-slate-900 font-bold">
+              Services
             </div>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-xs">
               <li>
-                <button
-                  onClick={() => onNavigate('commercial')}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
-                  Clarity Sprint (C$7.5k+)
-                </button>
+                <Link to="/services#operating-model" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  Operating Model & Governance
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('commercial')}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
-                  Operating System Build
-                </button>
+                <Link to="/services#transformation-pmo" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  Transformation & PMO
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onNavigate('calculator')}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
-                  Friction Calculator
-                </button>
+                <Link to="/services#responsible-ai" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  Responsible AI Enablement
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={onOpenFramework}
-                  className="hover:text-violet-700 transition-colors cursor-pointer text-slate-600"
-                >
-                  Target Operating Framework
-                </button>
+                <Link to="/services#fractional-coo" className="text-slate-600 hover:text-violet-700 transition-colors">
+                  Fractional COO Retainer
+                </Link>
               </li>
             </ul>
           </div>
 
+          {/* Direct Executive Inquiry */}
           <div className="md:col-span-3 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-slate-900 font-semibold">
-              Executive Briefing
+            <div className="text-xs font-mono uppercase tracking-wider text-slate-900 font-bold">
+              Executive Inquiry
             </div>
             <p className="text-xs text-slate-600 leading-normal">
-              Direct inquiries for board members, CEOs, and private equity operating partners.
+              Direct discussions with senior operating advisors for founders, COOs, and board leaders.
             </p>
-            <div className="pt-1">
+            <div className="text-xs font-mono">
+              <a 
+                href="mailto:contact@lyranova.co" 
+                className="text-violet-700 hover:text-violet-900 font-semibold transition-colors"
+              >
+                contact@lyranova.co
+              </a>
+            </div>
+            <div className="pt-2">
               <button
                 onClick={onRequestDiagnostic}
-                className="w-full text-center px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-slate-900 hover:bg-violet-800 rounded-md transition-colors cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-slate-900 hover:bg-violet-800 rounded-lg transition-colors cursor-pointer shadow-xs"
               >
-                Request Operational Diagnostic
+                <span>Request Diagnostic</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-slate-300" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
+        {/* Bottom Metadata Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
-            © {new Date().getFullYear()} Lyra Nova Innovation. All rights reserved.
+          <div className="flex items-center gap-2">
+            <span>© {new Date().getFullYear()} Lyra Nova Innovation.</span>
+            <span className="text-slate-300">·</span>
+            <a 
+              href="https://lyranova.co" 
+              className="text-slate-600 hover:text-violet-700 font-medium transition-colors"
+            >
+              lyranova.co
+            </a>
           </div>
           <div className="flex items-center gap-6">
-            <span>Security & Governance</span>
-            <span>Bilateral Non-Disclosure</span>
+            <span>Confidentiality & Discretion</span>
             <span>Data Sovereignty</span>
+            <span>Bilateral Non-Disclosure</span>
           </div>
         </div>
       </div>

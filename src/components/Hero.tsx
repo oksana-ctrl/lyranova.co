@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, FileSpreadsheet, ShieldCheck, Layers, Play, RotateCcw, CheckCircle2, AlertTriangle, Cpu, Workflow } from 'lucide-react';
+import { ArrowUpRight, FileSpreadsheet, ShieldCheck, Layers, Play, RotateCcw, Cpu } from 'lucide-react';
 
 interface HeroProps {
   onRequestDiagnostic: () => void;
@@ -104,14 +104,14 @@ export const Hero: React.FC<HeroProps> = ({
               We build systems, not slides. Lyra Nova serves founders, COOs, and boards as an embedded strategic operator—connecting target operating models, PMO cadences, and responsible AI to turn ambition into disciplined execution.
             </p>
 
-            {/* High-Impact CTA Block - Resilient Layout (Zero Clipping) */}
+            {/* High-Impact CTA Block - Resilient Layout */}
             <div className="flex flex-wrap items-center gap-3.5 mb-8">
               <button
                 onClick={onRequestDiagnostic}
                 className="group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs font-bold tracking-wider uppercase text-white bg-gradient-to-r from-violet-700 via-purple-700 to-indigo-700 hover:from-violet-800 hover:to-indigo-800 rounded-xl shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-violet-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap border border-violet-400/30"
               >
                 <span>Request Operational Diagnostic</span>
-                <span className="text-[10px] font-mono font-normal bg-white/20 text-white px-2 py-0.5 rounded-full">2–3 Wks</span>
+                <span className="text-[10px] font-mono font-normal bg-white/20 text-white px-2 py-0.5 rounded-full">2–3 Wk Sprint</span>
                 <ArrowUpRight className="w-4 h-4 text-violet-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
@@ -212,7 +212,7 @@ export const Hero: React.FC<HeroProps> = ({
               ) : (
                 /* Tab 2: Crystal-Clear Animated Operational Simulator */
                 <div className="p-5">
-                  {/* How it works explanation with interactive guide toggle */}
+                  {/* How it works explanation with interactive guide */}
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 mb-3 text-xs">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 font-semibold text-slate-800">
