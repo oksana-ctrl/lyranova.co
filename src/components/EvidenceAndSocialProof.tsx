@@ -13,7 +13,7 @@ export const EvidenceAndSocialProof: React.FC<EvidenceAndSocialProofProps> = ({ 
       id: 'engineering',
       sector: 'Precision Engineering & Industrial Manufacturing',
       scale: '$38M ARR · 140 Headcount',
-      headline: 'Compressing fulfillment turnaround by 77% while unlocking C$1.2M trapped WIP',
+      headline: 'Compressing fulfillment turnaround by 77% and recovering C$1.2M in trapped working capital',
       challengePoints: [
         'Handoffs stalled across 14 disconnected spreadsheets',
         'Founder was sole bottleneck for daily job dispatch',
@@ -57,8 +57,8 @@ export const EvidenceAndSocialProof: React.FC<EvidenceAndSocialProofProps> = ({ 
         },
       ],
       timeline: [
-        { phase: 'Weeks 1–3', title: 'Clarity Sprint', desc: 'Identified 14 spreadsheet choke points' },
-        { phase: 'Weeks 4–9', title: 'TOM Deployment', desc: 'Installed central dispatch logic & PMO' },
+        { phase: 'Weeks 1-3', title: 'Clarity Sprint', desc: 'Identified 14 spreadsheet choke points' },
+        { phase: 'Weeks 4-9', title: 'TOM Deployment', desc: 'Installed central dispatch logic & PMO' },
         { phase: 'Weeks 10+', title: 'Sovereign Run', desc: 'Autonomous internal operation' },
       ],
       quote: 'Lyra Nova didn’t give us another slide deck. They built the operational cadence and dispatch logic our leadership team desperately needed.',
@@ -112,8 +112,8 @@ export const EvidenceAndSocialProof: React.FC<EvidenceAndSocialProofProps> = ({ 
         },
       ],
       timeline: [
-        { phase: 'Weeks 1–3', title: 'Data Audit', desc: 'Cross-entity taxonomy harmonization' },
-        { phase: 'Weeks 4–10', title: 'Ledger Bridge', desc: 'Automated mid-office reconciliation' },
+        { phase: 'Weeks 1-3', title: 'Data Audit', desc: 'Cross-entity taxonomy harmonization' },
+        { phase: 'Weeks 4-10', title: 'Ledger Bridge', desc: 'Automated mid-office reconciliation' },
         { phase: 'Weeks 11+', title: 'Board Cadence', desc: 'Day-4 closing protocol operational' },
       ],
       quote: 'The operational clarity sprint saved our investment committee at least 9 months of trial-and-error. They operate with partner rigor and operator speed.',
@@ -167,8 +167,8 @@ export const EvidenceAndSocialProof: React.FC<EvidenceAndSocialProofProps> = ({ 
         },
       ],
       timeline: [
-        { phase: 'Weeks 1–2', title: 'Bottleneck Triage', desc: 'Executive time audit & scope leakage analysis' },
-        { phase: 'Weeks 3–7', title: 'OS Deployment', desc: 'Milestone governance & SOW gate installation' },
+        { phase: 'Weeks 1-2', title: 'Bottleneck Triage', desc: 'Executive time audit & scope leakage analysis' },
+        { phase: 'Weeks 3-7', title: 'OS Deployment', desc: 'Milestone governance & SOW gate installation' },
         { phase: 'Weeks 8+', title: 'Fractional PMO', desc: 'Sustainable executive governance handover' },
       ],
       quote: 'We stopped dropping balls between sales and delivery. The operating system gave our directors predictable guardrails and let me get back to strategic growth.',
@@ -375,7 +375,7 @@ export const EvidenceAndSocialProof: React.FC<EvidenceAndSocialProofProps> = ({ 
                   "{currentStudy.quote}"
                 </p>
                 <div className="text-[11px] font-mono text-slate-500 font-semibold">
-                  — {currentStudy.author}
+                  By {currentStudy.author}
                 </div>
               </div>
             </div>

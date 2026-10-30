@@ -136,7 +136,7 @@ export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({ onRequestDia
   return (
     <>
       <SeoMeta
-        title="Selected Work — Client Case Studies & Impact"
+        title="Selected Work: Client Case Studies & Impact"
         description="Review representative anonymized engagements where Lyra Nova helped leadership teams strengthen operating models, delivery rhythms, and operational performance."
         canonicalPath="/selected-work"
       />
@@ -181,13 +181,13 @@ export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({ onRequestDia
 
             <div className="p-3.5 rounded-xl bg-[#FAFAFD] border border-slate-200">
               <span className="text-[10px] font-mono text-slate-500 uppercase block">Leadership Bandwidth</span>
-              <span className="text-xl sm:text-2xl font-bold font-heading text-emerald-700">+15–19 hrs / wk</span>
+              <span className="text-xl sm:text-2xl font-bold font-heading text-emerald-700">+15-19 hrs / wk</span>
               <span className="text-[11px] text-slate-500 block mt-0.5">Returned to strategic growth</span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#FAFAFD] border border-slate-200">
               <span className="text-[10px] font-mono text-slate-500 uppercase block">Typical Delivery</span>
-              <span className="text-xl sm:text-2xl font-bold font-heading text-slate-900">8–12 Weeks</span>
+              <span className="text-xl sm:text-2xl font-bold font-heading text-slate-900">8-12 Weeks</span>
               <span className="text-[11px] text-slate-500 block mt-0.5">Fixed-milestone architecture</span>
             </div>
           </div>
@@ -418,7 +418,7 @@ export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({ onRequestDia
             Discuss your company's operational priority.
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 mb-6">
-            We begin with a focused 2–3 week Operational Diagnostic to identify bottlenecks and design your target operating model.
+            We begin with a focused 2-3 week Operational Diagnostic to identify bottlenecks and design your target operating model.
           </p>
           <button
             onClick={() => onRequestDiagnostic('Selected Work Bottom CTA')}

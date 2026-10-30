@@ -91,7 +91,7 @@ export const Hero: React.FC<HeroProps> = ({
               <span className="text-slate-300">/</span>
               <span>Target Operating Models</span>
               <span className="text-slate-300">/</span>
-              <span>$10M–$150M ARR</span>
+              <span>$10M-$150M ARR</span>
             </div>
 
             {/* Primary Headline */}
@@ -101,7 +101,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Punchy Lead Copy */}
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-8 max-w-xl">
-              We build systems, not slides. Lyra Nova serves founders, COOs, and boards as an embedded strategic operator—connecting target operating models, PMO cadences, and responsible AI to turn ambition into disciplined execution.
+              We build systems, not slides. Lyra Nova serves founders, COOs, and boards as an embedded strategic operator, connecting target operating models, PMO cadences, and responsible AI to turn ambition into disciplined execution.
             </p>
 
             {/* High-Impact CTA Block - Resilient Layout */}
@@ -111,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs font-bold tracking-wider uppercase text-white bg-gradient-to-r from-violet-700 via-purple-700 to-indigo-700 hover:from-violet-800 hover:to-indigo-800 rounded-xl shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-violet-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap border border-violet-400/30"
               >
                 <span>Request Operational Diagnostic</span>
-                <span className="text-[10px] font-mono font-normal bg-white/20 text-white px-2 py-0.5 rounded-full">2–3 Wk Sprint</span>
+                <span className="text-[10px] font-mono font-normal bg-white/20 text-white px-2 py-0.5 rounded-full">2-3 Wk Sprint</span>
                 <ArrowUpRight className="w-4 h-4 text-violet-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
@@ -131,7 +131,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <span className="font-semibold text-slate-800">Board-level discretion & NDAs</span>
               </div>
               <span className="text-slate-300 hidden sm:inline">·</span>
-              <div>2–3 week initial Clarity Sprint</div>
+              <div>2-3 week initial Clarity Sprint</div>
               <span className="text-slate-300 hidden sm:inline">·</span>
               <div>Direct Founder & COO partnership</div>
             </div>
@@ -224,7 +224,7 @@ export const Hero: React.FC<HeroProps> = ({
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                      Models real-time operational transaction flow in a $10M–$150M company. Switch between <strong>Lyra Nova Ops-OS</strong> (governed automated routing) and <strong>Legacy Chaos</strong> (untracked spreadsheets), then click <strong>Run Pipeline</strong> to watch the 4 stages execute live.
+                      Models real-time operational transaction flow in a $10M-$150M company. Switch between <strong>Lyra Nova Ops-OS</strong> (governed automated routing) and <strong>Legacy Chaos</strong> (untracked spreadsheets), then click <strong>Run Pipeline</strong> to watch the 4 stages execute live.
                     </p>
                   </div>
 
@@ -326,13 +326,13 @@ export const Hero: React.FC<HeroProps> = ({
                 68%
               </div>
               <div className="text-xs text-slate-600 leading-snug">
-                Scale-ups stall at $15M–$50M ARR due to middle-office coordination friction.
+                Scale-ups stall at $15M-$50M ARR due to middle-office coordination friction.
               </div>
             </div>
 
             <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
               <div className="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tabular-nums mb-1">
-                2–3 Wks
+                2-3 Wks
               </div>
               <div className="text-xs text-slate-600 leading-snug">
                 Operational Clarity Sprint duration to diagnose root bottlenecks.
@@ -350,7 +350,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
               <div className="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tabular-nums mb-1">
-                C$25k–45k
+                C$25k-$45k
               </div>
               <div className="text-xs text-slate-600 leading-snug">
                 Fixed-scope Target Operating System build with full handover.

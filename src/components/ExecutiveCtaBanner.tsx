@@ -24,7 +24,7 @@ export const ExecutiveCtaBanner: React.FC<ExecutiveCtaBannerProps> = ({
           {/* Kicker */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-100/80 border border-violet-200 text-violet-800 text-xs font-mono font-bold uppercase tracking-wider mb-6">
             <Sparkles className="w-3.5 h-3.5 text-violet-700" />
-            <span>Executive Engagement · Rapid 2–3 Wk Onramp</span>
+            <span>Executive Engagement · Rapid 2-3 Wk Onramp</span>
           </div>
 
           {/* Headline */}
@@ -64,7 +64,7 @@ export const ExecutiveCtaBanner: React.FC<ExecutiveCtaBannerProps> = ({
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-violet-700 shrink-0" />
-              <span>C$7,500+ Fixed Milestone (2–3 Weeks)</span>
+              <span>C$7,500+ Fixed Milestone (2-3 Weeks)</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-violet-700 shrink-0" />

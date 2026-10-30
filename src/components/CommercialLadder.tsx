@@ -37,7 +37,7 @@ export const CommercialLadder: React.FC<CommercialLadderProps> = ({
                 <span className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold">
                   TIER 01 · LOW-FRICTION ONRAMP
                 </span>
-                <span className="text-xs font-mono text-violet-700 font-bold">2–3 WEEKS</span>
+                <span className="text-xs font-mono text-violet-700 font-bold">2-3 WEEKS</span>
               </div>
 
               <h3 className="text-2xl font-bold font-heading text-slate-900 mb-1">
@@ -99,7 +99,7 @@ export const CommercialLadder: React.FC<CommercialLadderProps> = ({
                 <span className="text-xs font-mono uppercase tracking-wider text-violet-800 font-bold">
                   TIER 02 · FULL OS BUILD
                 </span>
-                <span className="text-xs font-mono text-slate-900 font-bold">8–12 WEEKS</span>
+                <span className="text-xs font-mono text-slate-900 font-bold">8-12 WEEKS</span>
               </div>
 
               <h3 className="text-2xl font-bold font-heading text-slate-900 mb-1">
@@ -107,13 +107,13 @@ export const CommercialLadder: React.FC<CommercialLadderProps> = ({
               </h3>
               <div className="flex items-baseline gap-2 mb-4">
                 <span className="text-3xl font-bold font-heading text-slate-900 tabular-nums">
-                  C$25k–$45k
+                  C$25k-$45k
                 </span>
                 <span className="text-xs font-mono text-violet-700 font-semibold">Phased Milestones</span>
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed mb-5">
-                End-to-end execution. We build and institutionalize your enterprise Operating System—deploying PMO cadence, RACI accountability, and governed middle-office automation.
+                End-to-end execution. We build and institutionalize your enterprise Operating System, deploying PMO cadence, RACI accountability, and governed middle-office automation.
               </p>
 
               <div className="space-y-2.5 pt-4 border-t border-violet-200/80">

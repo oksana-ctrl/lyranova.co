@@ -40,7 +40,7 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
       badge: 'SYSTEM BLUEPRINT 01',
       image: '/complex-delivery.png',
       title: 'Scale-Up PMO Governance & Cadence',
-      targetBuyer: 'Founders & COOs at $15M–$75M ARR',
+      targetBuyer: 'Founders & COOs at $15M-$75M ARR',
       executiveSummary: 'Establish a disciplined executive operating rhythm that eliminates cross-departmental silos, aligns product/delivery with sales promises, and introduces predictable weekly execution.',
       typicalFriction: 'Founder acts as the default human router for every operational exception; delivery teams work from ambiguous priorities; board metrics disagree with actual project status.',
       architecturalFix: 'A structured 3-tier PMO architecture: 45-minute weekly friction triage, cross-functional RACI matrices, and a unified executive delivery tracker with zero manual status reporting.',
@@ -302,7 +302,7 @@ export const BlueprintsHub: React.FC<BlueprintsHubProps> = ({ onRequestDiagnosti
                     <span>Fixed-Milestone Timeline</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Structured as a 2–3 week Clarity Sprint into an 8–12 week governed build. Clear milestones, no open-ended agency billing.
+                    Structured as a 2-3 week Clarity Sprint into an 8-12 week governed build. Clear milestones, no open-ended agency billing.
                   </p>
                 </div>
               </div>

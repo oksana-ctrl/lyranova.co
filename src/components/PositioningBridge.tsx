@@ -27,9 +27,9 @@ export const PositioningBridge: React.FC<PositioningBridgeProps> = ({ onRequestD
     {
       dimension: 'Execution Velocity & Delivery',
       icon: Zap,
-      traditional: '4–6 month studies',
+      traditional: '4-6 month studies',
       integrator: 'Un-scoped scripts',
-      lyraNova: '2–3 Wk Sprint · 8 Wk OS Build',
+      lyraNova: '2-3 Wk Sprint · 8 Wk OS Build',
       artifactName: '14-Day Sprint Charter',
       artifactKey: 'pmo',
     },
@@ -56,7 +56,7 @@ export const PositioningBridge: React.FC<PositioningBridgeProps> = ({ onRequestD
       icon: DollarSign,
       traditional: 'Open billable hours ($150k+)',
       integrator: 'Uncapped T&M hourly',
-      lyraNova: 'Fixed-Price (C$7.5k – C$45k)',
+      lyraNova: 'Fixed-Price (C$7.5k to C$45k)',
       artifactName: 'Fixed-Milestone SOW',
       artifactKey: 'governance',
     },
@@ -78,7 +78,7 @@ export const PositioningBridge: React.FC<PositioningBridgeProps> = ({ onRequestD
           </div>
           <div className="lg:max-w-sm">
             <p className="text-sm text-slate-600 leading-relaxed font-normal border-l-2 border-violet-500 pl-3">
-              $10M–$150M firms need <strong>executive operating judgment</strong> coupled with <strong>production systems</strong>—not theoretical slide decks or fragile shadow IT.
+              $10M-$150M firms need <strong>executive operating judgment</strong> coupled with <strong>production systems</strong>, not theoretical slide decks or fragile shadow IT.
             </p>
           </div>
         </div>

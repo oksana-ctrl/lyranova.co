@@ -12,7 +12,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
     email: '',
     company: '',
     role: '',
-    revenueBand: '$25M–$50M ARR',
+    revenueBand: '$25M-$50M ARR',
     message: '',
   });
 
@@ -36,7 +36,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
   return (
     <>
       <SeoMeta
-        title="About & Contact — Senior Operating Leadership"
+        title="About & Contact: Senior Operating Leadership"
         description="Learn about Lyra Nova's executive operating background, confidentiality standards, and contact senior operating advisors for mid-market scale-ups."
         canonicalPath="/about"
       />
@@ -330,10 +330,10 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
                           onChange={(e) => setFormData({ ...formData, revenueBand: e.target.value })}
                           className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-500 bg-[#FAFAFD]"
                         >
-                          <option>$10M–$25M ARR</option>
-                          <option>$25M–$50M ARR</option>
-                          <option>$50M–$100M ARR</option>
-                          <option>$100M–$150M+ ARR</option>
+                          <option>$10M-$25M ARR</option>
+                          <option>$25M-$50M ARR</option>
+                          <option>$50M-$100M ARR</option>
+                          <option>$100M-$150M+ ARR</option>
                         </select>
                       </div>
                     </div>

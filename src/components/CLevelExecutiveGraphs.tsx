@@ -286,7 +286,7 @@ export const CLevelExecutiveGraphs: React.FC<CLevelExecutiveGraphsProps> = ({ on
                 {/* Before Card */}
                 <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/70">
                   <div className="text-xs font-mono uppercase text-slate-500 font-bold mb-3">
-                    TYPICAL SCALE-UP LEADERSHIP ($15M–$50M ARR)
+                    TYPICAL SCALE-UP LEADERSHIP ($15M-$50M ARR)
                   </div>
                   <div className="space-y-3 text-xs">
                     <div>

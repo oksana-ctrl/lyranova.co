@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Download, Check, FileText, Layers, Shield, Cpu, ExternalLink } from 'lucide-react';
+import { generateServicesPdf } from '../utils/generateServicesPdf';
 
 interface TargetOperatingFrameworkModalProps {
   isOpen: boolean;
@@ -18,44 +19,18 @@ export const TargetOperatingFrameworkModal: React.FC<TargetOperatingFrameworkMod
 
   const handleDownload = () => {
     setDownloadInitiated(true);
-    const frameworkBrief = `LYRA NOVA — TARGET OPERATING MODEL (TOM) & GOVERNANCE FRAMEWORK
-Executive Summary Brief for Mid-Market Scale-Ups ($10M–$150M ARR)
-===================================================================
-
-CORE THESIS: "Strategy is only valuable when it moves. We build systems, not slides."
-
-1. STRATEGIC ARCHITECTURE (THE FOUNDATION)
-- Unified Chart of Operations & Single Source of Truth
-- Board-Level Reporting Cadence (Eliminating conflicting sales vs. fulfillment metrics)
-- Executive Decision Rights & RACI Matrix across Business Units
-
-2. DISCIPLINED EXECUTION (THE PMO ENGINE)
-- 45-Minute Weekly Operational Friction Triage
-- 14-Day Rolling Sprint Delivery Model
-- Resource Capacity Balancing & Executive Bottleneck Elimination
-
-3. GOVERNED MIDDLE-OFFICE AUTOMATION (OPS-OS)
-- Structured Document Ingestion (RFPs, contracts, supplier invoices)
-- Deterministic Validation Gates with Human-in-the-Loop review (<95% confidence routed to operations leads)
-- Real-Time API Synchronization with ERP / CRM / PMO databases
-
-COMMERCIAL ENGAGEMENT TRACKS:
-- Tier 1: Operational Clarity Sprint (2–3 Weeks, C$7,500+)
-- Tier 2: Operating System Build (8–12 Weeks, C$25,000–$45,000)
-- Tier 3: Fractional COO & Board Retainer (Ongoing)
-
-Confidential · Lyra Nova Commercial & Operations Advisory
-Direct Inquiries: advisory@lyranova.com`;
-
-    const blob = new Blob([frameworkBrief], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Lyra_Nova_Target_Operating_Framework_Brief.txt';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    try {
+      const doc = generateServicesPdf();
+      doc.save('Lyra_Nova_Services_Executive_Brief.pdf');
+    } catch {
+      // Fallback to static asset
+      const link = document.createElement('a');
+      link.href = '/Lyra_Nova_Services_Executive_Brief.pdf';
+      link.download = 'Lyra_Nova_Services_Executive_Brief.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
   };
 
   return (
@@ -162,12 +137,12 @@ Direct Inquiries: advisory@lyranova.com`;
             {downloadInitiated ? (
               <>
                 <Check className="w-4 h-4 text-emerald-600" />
-                <span>Brief Downloaded</span>
+                <span>Executive Brief PDF Downloaded</span>
               </>
             ) : (
               <>
                 <Download className="w-4 h-4 text-violet-600" />
-                <span>Download Executive Brief (.TXT)</span>
+                <span>Download Executive Brief (PDF)</span>
               </>
             )}
           </button>

@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onRequestDiagnostic }) => {
               />
             </Link>
             <p className="text-xs text-slate-600 max-w-sm leading-relaxed">
-              Lyra Nova helps leadership teams turn complexity into direction—and direction into accountable execution. We strengthen operating models, transformation delivery, and responsible AI adoption.
+              Lyra Nova helps leadership teams turn complexity into direction, and direction into accountable execution. We strengthen operating models, transformation delivery, and responsible AI adoption.
             </p>
             <div className="text-[11px] font-mono text-slate-500 font-medium">
               BOARD-LEVEL DISCRETION · MONTREAL, CANADA · GLOBAL OUTREACH

@@ -13,13 +13,13 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
   initialTopic,
 }) => {
   const [step, setStep] = useState<number>(1);
-  const [revenueBand, setRevenueBand] = useState<string>('$25M–$50M ARR');
+  const [revenueBand, setRevenueBand] = useState<string>('$25M-$50M ARR');
   const [bottleneck, setBottleneck] = useState<string>(
     initialTopic || 'Middle-office coordination & manual spreadsheet drag'
   );
   const [role, setRole] = useState<string>('Founder / CEO');
-  const [timeline, setTimeline] = useState<string>('30–60 Days');
-  const [budgetReadiness, setBudgetReadiness] = useState<string>('C$25k–$45k (Full System Build)');
+  const [timeline, setTimeline] = useState<string>('30-60 Days');
+  const [budgetReadiness, setBudgetReadiness] = useState<string>('C$25k-$45k (Full System Build)');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -99,10 +99,10 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
                 <div className="space-y-6">
                   <div>
                     <label className="block text-xs font-mono uppercase text-slate-700 font-semibold mb-2">
-                      1. Annual Revenue Band (Mid-market scope: $10M–$150M+)
+                      1. Annual Revenue Band (Mid-market scope: $10M-$150M+)
                     </label>
                     <div className="grid grid-cols-2 gap-2.5">
-                      {['$10M–$25M ARR', '$25M–$50M ARR', '$50M–$100M ARR', '$100M–$150M+ ARR'].map((band) => (
+                      {['$10M-$25M ARR', '$25M-$50M ARR', '$50M-$100M ARR', '$100M-$150M+ ARR'].map((band) => (
                         <button
                           key={band}
                           type="button"
@@ -200,8 +200,8 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
                         className="w-full p-2.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 focus:border-violet-500 focus:outline-none"
                       >
                         <option value="Immediate (Within 30 Days)">Immediate (Within 30 Days)</option>
-                        <option value="30–60 Days">30–60 Days</option>
-                        <option value="60–90 Days">60–90 Days</option>
+                        <option value="30-60 Days">30-60 Days</option>
+                        <option value="60-90 Days">60-90 Days</option>
                         <option value="Exploratory / Budget Planning">Exploratory / Budget Planning</option>
                       </select>
                     </div>
@@ -216,7 +216,7 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
                         className="w-full p-2.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 focus:border-violet-500 focus:outline-none"
                       >
                         <option value="C$7,500+ (Operational Clarity Sprint)">C$7,500+ (Clarity Sprint)</option>
-                        <option value="C$25,000–$45,000 (Operating System Build)">C$25k–$45k (OS Build)</option>
+                        <option value="C$25,000-$45,000 (Operating System Build)">C$25k-$45k (OS Build)</option>
                         <option value="Executive Advisory Retainer (Ongoing)">Executive Retainer</option>
                       </select>
                     </div>
@@ -356,7 +356,7 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-left max-w-md mx-auto text-xs space-y-2">
                 <div className="font-mono text-slate-500 uppercase text-[10px] font-semibold">Recommended Engagement Track:</div>
                 <div className="font-semibold text-slate-900">
-                  {budgetReadiness.includes('Clarity') ? 'Operational Clarity Sprint (2–3 Weeks)' : 'Operating System Build (8–12 Weeks)'}
+                  {budgetReadiness.includes('Clarity') ? 'Operational Clarity Sprint (2-3 Weeks)' : 'Operating System Build (8-12 Weeks)'}
                 </div>
                 <div className="text-slate-600 text-[11px]">
                   Direct follow-up will arrive at <span className="text-violet-700 font-medium">{formData.email}</span> within 1 business day with proposed briefing calendar coordinates.

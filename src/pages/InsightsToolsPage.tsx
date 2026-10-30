@@ -93,7 +93,7 @@ export const InsightsToolsPage: React.FC<InsightsToolsPageProps> = ({ onRequestD
   return (
     <>
       <SeoMeta
-        title="Insights & Tools — Operational Exposure Calculator & Models"
+        title="Insights & Tools: Operational Exposure Calculator & Models"
         description="Explore Lyra Nova's interactive operational planning tools, illustrative exposure models, operating simulator, and executive insights on scaling mid-market companies."
         canonicalPath="/insights-and-tools"
       />
@@ -338,12 +338,30 @@ export const InsightsToolsPage: React.FC<InsightsToolsPageProps> = ({ onRequestD
                   ) : (
                     <Play className="w-4 h-4 text-emerald-400 fill-emerald-400" />
                   )}
-                  <span>{isSimRunning ? 'Simulating Pipeline...' : 'Run Live Simulation'}</span>
+                  <span>{isSimRunning ? 'Simulating Pipeline...' : simStep >= 4 ? 'Re-run Simulation' : 'Run Live Simulation'}</span>
                 </button>
               </div>
             </div>
 
-            {/* 4 Pipeline Stages Grid */}
+            {/* Animated Step Progress Bar */}
+            <div className="mb-6 space-y-1.5">
+              <div className="flex justify-between text-xs font-mono text-slate-500">
+                <span>Pipeline Stage Execution</span>
+                <span className="font-bold text-violet-700">Stage {simStep} of 4 ({simStep * 25}% Complete)</span>
+              </div>
+              <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                <div 
+                  className={`h-full rounded-full transition-all duration-500 ${
+                    simMode === 'governed' 
+                      ? 'bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600' 
+                      : 'bg-rose-500'
+                  }`}
+                  style={{ width: `${simStep * 25}%` }}
+                />
+              </div>
+            </div>
+
+            {/* 4 Pipeline Stages Grid (Interactive & Clickable) */}
             <div className="grid md:grid-cols-4 gap-4 mb-8">
               {simStages.map((stage) => {
                 const isPassed = simStep >= stage.step;
@@ -351,7 +369,11 @@ export const InsightsToolsPage: React.FC<InsightsToolsPageProps> = ({ onRequestD
                 return (
                   <div
                     key={stage.step}
-                    className={`p-4 rounded-xl border text-xs transition-all flex flex-col justify-between ${
+                    onClick={() => {
+                      setSimStep(stage.step);
+                      setIsSimRunning(false);
+                    }}
+                    className={`p-4 rounded-xl border text-xs transition-all flex flex-col justify-between cursor-pointer hover:border-violet-300 ${
                       isCurrent
                         ? simMode === 'governed'
                           ? 'bg-violet-50/90 border-violet-400 shadow-md ring-2 ring-violet-200'
@@ -383,7 +405,7 @@ export const InsightsToolsPage: React.FC<InsightsToolsPageProps> = ({ onRequestD
                     </div>
 
                     <div className="mt-4 pt-3 border-t border-slate-100 text-[10px] font-mono text-slate-400">
-                      STAGE {stage.step} OF 4
+                      STAGE {stage.step} OF 4 · CLICK TO INSPECT
                     </div>
                   </div>
                 );

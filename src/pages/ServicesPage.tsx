@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Compass, Layers, Bot, Users, CheckCircle2, ArrowUpRight, FileText, Clock, Briefcase } from 'lucide-react';
+import { Compass, Layers, Bot, Users, CheckCircle2, ArrowUpRight, FileText, Clock, Briefcase, Download, Check } from 'lucide-react';
 import { SeoMeta } from '../components/SeoMeta';
+import { generateServicesPdf } from '../utils/generateServicesPdf';
 
 interface ServicesPageProps {
   onRequestDiagnostic: (topic?: string) => void;
@@ -12,6 +13,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   onOpenFramework,
 }) => {
   const [activeSpecimen, setActiveSpecimen] = useState<'governance' | 'pmo' | 'ai'>('governance');
+  const [downloadedPdf, setDownloadedPdf] = useState(false);
+
+  const handleDownloadPdf = () => {
+    setDownloadedPdf(true);
+    try {
+      const doc = generateServicesPdf();
+      doc.save('Lyra_Nova_Services_Executive_Brief.pdf');
+    } catch {
+      const link = document.createElement('a');
+      link.href = '/Lyra_Nova_Services_Executive_Brief.pdf';
+      link.download = 'Lyra_Nova_Services_Executive_Brief.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
 
   const services = [
     {
@@ -35,7 +52,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         'Decision Rights & Governance RACI Matrix',
         'Leadership performance visibility dashboards and reporting cadences',
       ],
-      timing: '2–3 weeks (Diagnostic) or 8–10 weeks (Full TOM Architecture)',
+      timing: '2-3 weeks (Diagnostic) or 8-10 weeks (Full TOM Architecture)',
       model: 'Operational Diagnostic or Operating System Build',
     },
     {
@@ -59,7 +76,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         'Cross-Functional Delivery Tracking Ledger',
         'Executive Escalation Threshold Guide and Risk Register',
       ],
-      timing: '6–10 weeks for PMO setup, or ongoing operating rhythm',
+      timing: '6-10 weeks for PMO setup, or ongoing operating rhythm',
       model: 'Operating System Build or Fractional Retainer',
     },
     {
@@ -83,7 +100,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         'Human-in-the-Loop Quality & Review Gate Protocols',
         'Connected and Controlled Operations Architecture Spec',
       ],
-      timing: '4–8 weeks per core operational workflow',
+      timing: '4-8 weeks per core operational workflow',
       model: 'Operating System Build',
     },
     {
@@ -107,7 +124,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         'Monthly Board-Level Operational Performance Dossiers',
         'Internal Team Mentorship & Succession Transition Architecture',
       ],
-      timing: '3–12 months ongoing executive partnership',
+      timing: '3-12 months ongoing executive partnership',
       model: 'Scope-Based Executive Retainer',
     },
   ];
@@ -115,7 +132,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   return (
     <>
       <SeoMeta
-        title="Services — Operating Models, PMO & AI Enablement"
+        title="Services: Operating Models, PMO & AI Enablement"
         description="Explore Lyra Nova's core executive services: Operating Model & Governance, Transformation PMO, Responsible AI Enablement, and Fractional COO leadership."
         canonicalPath="/services"
       />
@@ -140,6 +157,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               >
                 <span>Request an Operational Diagnostic</span>
                 <ArrowUpRight className="w-4 h-4 text-violet-200" />
+              </button>
+              <button
+                onClick={handleDownloadPdf}
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider text-violet-900 bg-violet-50 hover:bg-violet-100 border border-violet-200 rounded-xl transition-all cursor-pointer"
+              >
+                {downloadedPdf ? <Check className="w-4 h-4 text-emerald-600" /> : <Download className="w-4 h-4 text-violet-700" />}
+                <span>{downloadedPdf ? 'PDF Dossier Downloaded' : 'Download Services PDF'}</span>
               </button>
               <button
                 onClick={onOpenFramework}

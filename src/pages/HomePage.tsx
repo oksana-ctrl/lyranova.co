@@ -83,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
     <>
       <SeoMeta
         title="Executive Advisory & Operating Systems"
-        description="Lyra Nova helps leadership teams turn complexity into direction—and direction into accountable execution. We strengthen operating models, transformation delivery, and responsible AI adoption."
+        description="Lyra Nova helps leadership teams turn complexity into direction, and direction into accountable execution. We strengthen operating models, transformation delivery, and responsible AI adoption."
         canonicalPath="/"
       />
 
@@ -101,7 +101,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                 <span className="text-slate-300">/</span>
                 <span>Operating Models</span>
                 <span className="text-slate-300">/</span>
-                <span>$10M–$150M ARR</span>
+                <span>$10M-$150M ARR</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-slate-900 leading-[1.08] mb-5 font-heading text-balance">
@@ -109,7 +109,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-8 max-w-xl">
-                Lyra Nova helps leadership teams turn complexity into direction—and direction into accountable execution. We strengthen operating models, transformation delivery, and responsible AI adoption so strategy becomes measurable progress.
+                Lyra Nova helps leadership teams turn complexity into direction, and direction into accountable execution. We strengthen operating models, transformation delivery, and responsible AI adoption so strategy becomes measurable progress.
               </p>
 
               {/* CTAs */}
@@ -135,7 +135,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
               <div className="pt-5 border-t border-slate-200/80 flex flex-wrap items-center gap-y-2 gap-x-5 text-xs text-slate-500">
                 <div className="flex items-center gap-1.5 font-medium text-slate-700">
                   <Clock className="w-4 h-4 text-violet-600 shrink-0" />
-                  <span>Operational Diagnostic · 2–3 weeks</span>
+                  <span>Operational Diagnostic: 2-3 weeks</span>
                 </div>
                 <span className="text-slate-300 hidden sm:inline">·</span>
                 <div className="flex items-center gap-1.5">
@@ -243,7 +243,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                     </div>
 
                     {/* Mode Selector and Controls */}
-                    <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
@@ -279,11 +279,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                         ) : (
                           <Play className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
                         )}
-                        <span>{isSimRunning ? 'Executing...' : 'Run Pipeline'}</span>
+                        <span>{isSimRunning ? 'Executing...' : simStep >= 4 ? 'Re-run Pipeline' : 'Run Pipeline'}</span>
                       </button>
                     </div>
 
-                    {/* 4 Pipeline Stages */}
+                    {/* Animated Step Progress Bar */}
+                    <div className="mb-3 space-y-1">
+                      <div className="flex justify-between text-[10px] font-mono text-slate-500">
+                        <span>Pipeline Execution Progress</span>
+                        <span className="font-bold text-violet-700">Stage {simStep} of 4 ({simStep * 25}%)</span>
+                      </div>
+                      <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div 
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            simMode === 'governed' 
+                              ? 'bg-gradient-to-r from-violet-600 to-indigo-600' 
+                              : 'bg-rose-500'
+                          }`}
+                          style={{ width: `${simStep * 25}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* 4 Pipeline Stages (Interactive Clickable) */}
                     <div className="space-y-2 mb-4">
                       {simStages.map((stage) => {
                         const isCurrent = simStep === stage.step;
@@ -291,11 +309,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                         return (
                           <div
                             key={stage.step}
-                            className={`p-2.5 rounded-xl border text-xs transition-all ${
+                            onClick={() => {
+                              setSimStep(stage.step);
+                              setIsSimRunning(false);
+                            }}
+                            className={`p-2.5 rounded-xl border text-xs transition-all cursor-pointer hover:border-violet-300 ${
                               isCurrent
                                 ? simMode === 'governed'
-                                  ? 'bg-violet-50/90 border-violet-400 shadow-2xs'
-                                  : 'bg-rose-50/90 border-rose-300 shadow-2xs'
+                                  ? 'bg-violet-50/90 border-violet-400 shadow-2xs ring-1 ring-violet-200'
+                                  : 'bg-rose-50/90 border-rose-300 shadow-2xs ring-1 ring-rose-200'
                                 : isPassed
                                 ? 'bg-white border-slate-200'
                                 : 'bg-slate-50/50 border-slate-100 opacity-60'
@@ -338,16 +360,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                     <div className="p-3 rounded-xl bg-slate-900 text-white flex items-center justify-between text-xs font-mono">
                       <div>
                         <span className="text-slate-400 text-[10px] uppercase block">Processed Throughput</span>
-                        <span className="font-bold text-white text-sm tabular-nums">{processedCount} units</span>
+                        <span className="font-bold text-white text-sm tabular-nums">
+                          {processedCount} units ({simMode === 'governed' ? '+48/sec' : '+5/sec'})
+                        </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-slate-400 text-[10px] uppercase block">Operating Friction</span>
+                        <span className="text-slate-400 text-[10px] uppercase block">Turnaround Benchmark</span>
                         <span
                           className={`font-bold text-sm ${
                             simMode === 'governed' ? 'text-emerald-400' : 'text-rose-400'
                           }`}
                         >
-                          {simMode === 'governed' ? 'Near-Zero Friction' : 'High Operational Drag'}
+                          {simMode === 'governed' ? '8-Day Delivery' : '35-Day Drag'}
                         </span>
                       </div>
                     </div>
@@ -626,7 +650,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                 <span className="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-mono text-xs font-bold flex items-center justify-center">
                   01
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">2–3 WEEKS</span>
+                <span className="text-[11px] font-mono text-slate-400">2-3 WEEKS</span>
               </div>
               <h3 className="text-xl font-bold font-heading text-slate-900 mb-3 group-hover:text-violet-700 transition-colors">
                 Diagnose
@@ -642,7 +666,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                 <span className="w-8 h-8 rounded-full bg-violet-100 text-violet-700 font-mono text-xs font-bold flex items-center justify-center">
                   02
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">4–6 WEEKS</span>
+                <span className="text-[11px] font-mono text-slate-400">4-6 WEEKS</span>
               </div>
               <h3 className="text-xl font-bold font-heading text-slate-900 mb-3 group-hover:text-violet-700 transition-colors">
                 Design
@@ -795,7 +819,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                   Operational Diagnostic
                 </h3>
                 <div className="text-xs text-slate-500 font-mono mb-4">
-                  2–3 weeks · Starting from C$7,500
+                  2-3 weeks · Starting from C$7,500
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   A rapid executive engagement to map operational bottlenecks, evaluate decision rights, and deliver a prioritized Target Operating Model roadmap.
@@ -816,7 +840,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRequestDiagnostic }) => {
                   Operating System Build
                 </h3>
                 <div className="text-xs text-slate-500 font-mono mb-4">
-                  8–12 weeks · C$25,000–C$45,000
+                  8-12 weeks · C$25,000 to C$45,000
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   A focused build to implement operating governance, configure connected workflows, install PMO cadences, and train internal teams for full handover.
