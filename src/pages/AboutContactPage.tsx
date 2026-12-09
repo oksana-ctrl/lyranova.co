@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ShieldCheck, Mail, MapPin, CheckCircle, ArrowUpRight, Cpu, Layers, ShieldAlert, Award } from 'lucide-react';
 import { SeoMeta } from '../components/SeoMeta';
+import { submitContactForm } from '../utils/submitContactForm';
 
 interface AboutContactPageProps {
   onRequestDiagnostic: (topicContext?: string) => void;
@@ -17,9 +18,10 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.company.trim()) {
       setErrorMessage('Please fill in your name, corporate email, and company.');
@@ -30,7 +32,30 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
       return;
     }
     setErrorMessage('');
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      await submitContactForm({
+        subject: `Lyra Nova confidential inquiry — ${formData.company}`,
+        sourcePath: '/about',
+        fields: {
+          inquiryType: 'About & Contact page inquiry',
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          role: formData.role,
+          revenueBand: formData.revenueBand,
+          message: formData.message,
+        },
+      });
+      setSubmitted(true);
+    } catch {
+      setErrorMessage(
+        'We could not send your inquiry. Please try again or email contact@lyranova.co directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -82,7 +107,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
                   <span>Strict Board-Level Confidentiality</span>
                 </div>
                 <span>·</span>
-                <div>Montreal, Canada · Global Outreach</div>
+                <div>Canada · Global Outreach</div>
               </div>
             </div>
 
@@ -173,7 +198,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
                   <Award className="w-4 h-4" />
                 </div>
                 <h4 className="text-base font-bold font-heading text-slate-900">
-                  Founder & Advisory Experience
+                  Executive & Advisory Experience
                 </h4>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   First-hand operating experience navigating growth from single-digit teams to $10M+ scale, understanding executive trade-offs.
@@ -222,7 +247,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
                   <div>
                     <div className="text-xs font-mono uppercase font-bold text-slate-400">Headquarters & Outreach</div>
                     <div className="text-xs text-slate-700 font-medium">
-                      Montreal, Canada · Serving Mid-Market Clients Across North America & Europe
+                      Canada · Global Outreach
                     </div>
                   </div>
                 </div>
@@ -354,9 +379,10 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({ onRequestDia
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-violet-700 to-indigo-700 hover:from-violet-800 hover:to-indigo-800 rounded-xl transition-all cursor-pointer shadow-md"
+                        disabled={isSubmitting}
+                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-violet-700 to-indigo-700 hover:from-violet-800 hover:to-indigo-800 rounded-xl transition-all cursor-pointer shadow-md disabled:cursor-wait disabled:opacity-60"
                       >
-                        <span>Submit Confidential Inquiry</span>
+                        <span>{isSubmitting ? 'Sending Inquiry…' : 'Submit Confidential Inquiry'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-violet-200" />
                       </button>
                     </div>

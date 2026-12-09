@@ -9,6 +9,11 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onRequestDiagnostic }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const handleLogoClick = () => {
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  };
+
   const navLinks = [
     { label: 'Home', to: '/' },
     { label: 'Services', to: '/services' },
@@ -23,6 +28,7 @@ export const Header: React.FC<HeaderProps> = ({ onRequestDiagnostic }) => {
         {/* Brand Logo with Semantic Home Link */}
         <Link 
           to="/"
+          onClick={handleLogoClick}
           className="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded-md py-1"
           aria-label="Lyra Nova Innovation Home"
         >

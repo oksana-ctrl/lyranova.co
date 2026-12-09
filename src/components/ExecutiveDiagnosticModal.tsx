@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Check, ArrowRight, ShieldCheck, CheckCircle, AlertCircle } from 'lucide-react';
+import { submitContactForm } from '../utils/submitContactForm';
 
 interface ExecutiveDiagnosticModalProps {
   isOpen: boolean;
@@ -29,11 +30,12 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
   });
 
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.company.trim()) {
       setErrorMsg('Please complete your name, corporate email, and company.');
@@ -44,7 +46,33 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
       return;
     }
     setErrorMsg('');
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      await submitContactForm({
+        subject: `Lyra Nova operational diagnostic request — ${formData.company}`,
+        sourcePath: window.location.pathname,
+        fields: {
+          inquiryType: 'Operational Diagnostic Request',
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          notes: formData.notes,
+          revenueBand,
+          executiveRole: role,
+          operationalBottleneck: bottleneck,
+          targetTimeline: timeline,
+          budgetReadiness,
+        },
+      });
+      setIsSubmitted(true);
+    } catch {
+      setErrorMsg(
+        'We could not transmit your request. Please try again or email contact@lyranova.co directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -326,9 +354,10 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
                     </button>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-violet-700 hover:bg-violet-800 rounded-md transition-colors cursor-pointer font-heading shadow-xs"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-violet-700 hover:bg-violet-800 rounded-md transition-colors cursor-pointer font-heading shadow-xs disabled:cursor-wait disabled:opacity-60"
                     >
-                      <span>Transmit Executive Request</span>
+                      <span>{isSubmitting ? 'Transmitting…' : 'Transmit Executive Request'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -381,7 +410,7 @@ export const ExecutiveDiagnosticModal: React.FC<ExecutiveDiagnosticModalProps> =
             <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
             <span>Strict Board-Level NDA & Discretion</span>
           </div>
-          <span>MONTREAL, CANADA · GLOBAL REACH</span>
+          <span>CANADA · GLOBAL OUTREACH</span>
         </div>
       </div>
     </div>
